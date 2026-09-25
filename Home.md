@@ -37,4 +37,3 @@
 - Default sensor list: [`sensors.json`](https://github.com/WeSpeakEnglish/polluSensWeb/blob/main/sensors.json)
 - Project homepage: https://pollutants.eu/sensor
 - Hackaday project: https://hackaday.io/project/203369-uart-air-pollution-sensor-in-browser-easy
-
