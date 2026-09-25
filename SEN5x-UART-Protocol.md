@@ -1,5 +1,7 @@
 # SEN5x UART Protocol (SEN55)
 
+Many thanks to [Michael Lažan](https://senzorvzduchu.cz) for providing this initial protocol description!
+
 Sensirion does not publish a UART interface description for the SEN5x family — all official SEN5x drivers are I²C only. The protocol below was mapped by probing a **SEN55, firmware 2.0**, over a plain USB-UART converter in September 2026. It is what the **`Sensirion SEN55 UART`** entry in [`sensors.json`](https://github.com/WeSpeakEnglish/polluSensWeb/blob/main/sensors.json) is built on, and that config has been verified working.
 
 > ⚠️ This is reverse-engineered, undocumented behaviour. It may change with other firmware versions. If you test another firmware or a SEN50/SEN54, please report your results in an [issue](https://github.com/WeSpeakEnglish/polluSensWeb/issues).
