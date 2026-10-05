@@ -44,14 +44,26 @@ Many PM sensors need a 5 V supply but use 3.3 V logic on TX/RX, so match the ada
 I²C sensors cannot be connected to a USB-UART adapter directly. They need a USB-to-I²C bridge that shows up as a serial port; the configs in `sensors.json` target the [KEL USB-I2C module](https://www.tindie.com/products/kel/usb-i2c-module/). Lines do **not** cross:
 
 ```
- USB-I²C bridge                Sensor
-  SDA ──────────────────────── SDA
-  SCL ──────────────────────── SCL
-  VCC ──────────────────────── VDD   (check the datasheet, often 3.3 V)
-  GND ──────────────────────── GND
+ USB-I²C bridge                                Sensor
+                    VDD
+                     │
+                    ┌┴┐
+                 R1 │ │ 4.7 kΩ
+                    └┬┘
+  SDA ───────────────┴──────────────────────── SDA
+  SCL ───────────────┬──────────────────────── SCL
+                    ┌┴┐
+                 R2 │ │ 4.7 kΩ
+                    └┬┘
+                     │
+                    VDD
+  VCC ──────────────────────────────────────── VDD   (check the datasheet, often 3.3 V)
+  GND ──────────────────────────────────────── GND
 ```
 
-SDA and SCL need pull-up resistors (typically 2.2–10 kΩ to the logic supply). Most bridge modules and sensor breakout boards already have them; add them only if neither side does. Keep I²C wires short, ideally under about 30 cm.
+> ⚠️ **The KEL USB-I2C module has no pull-up resistors.** Add one resistor from SDA to VDD (R1) and one from SCL to VDD (R2), 2.2–10 kΩ (4.7 kΩ is a good default). Without them the bus does not work: the sensor never answers and every packet fails. Bare Sensirion sensors (SEN63C, SEN66, SCD41) have no pull-ups either. Some breakout boards include them; if yours does, the external resistors are not needed.
+
+Connect the pull-ups to the sensor's supply voltage (VDD), not to a higher voltage, so the logic level stays within the sensor's limits. Keep I²C wires short, ideally under about 30 cm; with longer cables use lower resistor values (e.g. 2.2 kΩ).
 
 ### 1-Wire sensors (DS18B20)
 
