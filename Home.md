@@ -69,13 +69,13 @@ Connect the pull-ups to the sensor's supply voltage (VDD), not to a higher volta
 
 polluSensWeb drives 1-Wire through a plain USB-UART adapter (the "1-Wire over UART" method), so any hardware built this way works:
 
-- **Ready-made USB DS18B20 thermometer (recommended):** the [usbtemp.com](https://usbtemp.com/) thermometer is built exactly this way (a USB-UART chip with TX/RX joined to the sensor's data line). It shows up as a serial port and needs no wiring: plug it in and select **usbtemp.com USB thermometer (DS18B20)** in the sensor list.
+- **Ready-made USB DS18B20 thermometer (recommended):** the [usbtemp.com](https://usbtemp.com/) thermometer. It shows up as a serial port and needs no wiring: plug it in and select **usbtemp.com USB thermometer (DS18B20)** in the sensor list.
 - **Do it yourself:** any USB-UART adapter (CP2102, CH340, FT232…) plus a diode and a resistor, wired as below.
 
 Dedicated 1-Wire bus masters are a different story:
 
 - **DS9490R-type USB adapters** don't appear as a serial port, so the browser cannot open them.
-- **DS2480B-based serial adapters** (e.g. DS9097U) do appear as a serial port, but use their own command protocol. They would need their own sensor definition, which `sensors.json` doesn't include.
+- **DS2480B-based serial adapters** (e.g. DS9097U) do appear as a serial port, but use their own command protocol. They would need their own sensor definition.
 
 DIY wiring: TX and RX are joined into one data line, and TX goes through a diode so it can only pull the line low:
 
