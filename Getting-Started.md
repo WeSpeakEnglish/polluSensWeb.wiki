@@ -16,7 +16,7 @@
 - **An adapter** that matches your sensor's interface:
   - **UART sensors:** a USB-to-UART adapter (CP2102, CH340, FT232, etc.), unless the sensor already has USB.
   - **I²C sensors** (Sensirion SEN63C / SEN66 / SCD41): a USB-to-I²C bridge. The configs in `sensors.json` target the [KEL USB-I2C module](https://www.tindie.com/products/kel/usb-i2c-module/). You also need **two pull-up resistors** (e.g. 4.7 kΩ).
-  - **1-Wire sensors** (DS18B20): a USB-to-UART adapter plus **one diode** (small-signal, preferably Schottky) and **one pull-up resistor** (e.g. 4.7 kΩ).
+  - **1-Wire sensors** (DS18B20): either a ready-made USB thermometer such as [usbtemp.com](https://usbtemp.com/) (recommended, no wiring needed), or a USB-to-UART adapter plus **one diode** (small-signal, preferably Schottky) and **one pull-up resistor** (e.g. 4.7 kΩ). Dedicated 1-Wire masters (DS9490R, DS2480B/DS9097U) are not supported. See [Home](Home#1-wire-sensors-ds18b20).
 
 ## 2. Wire the sensor
 
@@ -49,6 +49,8 @@ Full schematics for all three interfaces are on the [Home page](Home#how-to-conn
 > ⚠️ **The KEL USB-I2C module has no pull-up resistors**, and bare Sensirion sensors don't either. Without R1 and R2 the sensor never answers. Skip them only if your sensor breakout board already has pull-ups. Connect them to the sensor's VDD, and keep the wires short (ideally under 30 cm).
 
 ### 1-Wire sensors (DS18B20)
+
+Using a ready-made [usbtemp.com](https://usbtemp.com/) thermometer? Skip this step: plug it in and select **usbtemp.com USB thermometer (DS18B20)**. For a DIY setup with a USB-UART adapter:
 
 | DS18B20 | USB-UART adapter |
 |---|---|

@@ -127,6 +127,8 @@ Because reset and data need different speeds, any command can carry an optional 
 
 The switch takes a few milliseconds, which is fine for 1-Wire (idle gaps between slots are allowed) and for most request/response protocols.
 
+Further reading: [1-Wire protocol analysis and implementation using UART](https://cnnblike.com/post/stm32-OneWire/) (Ke Li) explains the 1-Wire time slots, the DS18B20 commands and the UART technique in detail.
+
 ### DS18B20 example
 
 A DS18B20 reading is a sequence of reset + command pairs. Each reset is a `F0` command at 9600 baud with a 1-byte reply frame; each data part runs at 115200 baud and its reply frame length equals the number of bytes sent (every byte is echoed).

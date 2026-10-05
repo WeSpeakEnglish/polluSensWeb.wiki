@@ -67,7 +67,17 @@ Connect the pull-ups to the sensor's supply voltage (VDD), not to a higher volta
 
 ### 1-Wire sensors (DS18B20)
 
-A 1-Wire device is driven by a USB-UART adapter with TX and RX joined into one data line. TX goes through a diode, so it can only pull the line low:
+polluSensWeb drives 1-Wire through a plain USB-UART adapter (the "1-Wire over UART" method), so any hardware built this way works:
+
+- **Ready-made USB DS18B20 thermometer (recommended):** the [usbtemp.com](https://usbtemp.com/) thermometer is built exactly this way (a USB-UART chip with TX/RX joined to the sensor's data line). It shows up as a serial port and needs no wiring: plug it in and select **usbtemp.com USB thermometer (DS18B20)** in the sensor list.
+- **Do it yourself:** any USB-UART adapter (CP2102, CH340, FT232…) plus a diode and a resistor, wired as below.
+
+Dedicated 1-Wire bus masters are a different story:
+
+- **DS9490R-type USB adapters** don't appear as a serial port, so the browser cannot open them.
+- **DS2480B-based serial adapters** (e.g. DS9097U) do appear as a serial port, but use their own command protocol. They would need their own sensor definition, which `sensors.json` doesn't include.
+
+DIY wiring: TX and RX are joined into one data line, and TX goes through a diode so it can only pull the line low:
 
 ```
  USB-UART adapter                         DS18B20
@@ -84,7 +94,7 @@ A 1-Wire device is driven by a USB-UART adapter with TX and RX joined into one d
   GND ─────────────────────────────────── GND
 ```
 
-D1 is a small-signal (preferably Schottky) diode with its **cathode on TX**. How the UART generates 1-Wire time slots is explained in [1-Wire over UART](Multi-Command-Sensors#1-wire-over-uart-per-command-baud-rate).
+D1 is a small-signal (preferably Schottky) diode with its **cathode on TX**. How the UART generates 1-Wire time slots is explained in [1-Wire over UART](Multi-Command-Sensors#1-wire-over-uart-per-command-baud-rate). For a detailed walkthrough of the 1-Wire protocol and the UART technique (reset at 9600 baud, one UART byte per bit at 115200 baud), see [1-Wire protocol analysis and implementation using UART](https://cnnblike.com/post/stm32-OneWire/) by Ke Li.
 
 More wiring details: [Getting Started](Getting-Started#2-wire-the-sensor) · Sensirion SEN55 over UART: [SEN5x UART Protocol](SEN5x-UART-Protocol#wiring-physical-layer)
 
