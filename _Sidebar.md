@@ -4,6 +4,7 @@
 
 **Using the app**
 - [Getting Started](Getting-Started)
+- [How to connect](Home#how-to-connect)
 - [Supported Sensors](Supported-Sensors)
 - [User Interface](User-Interface)
 - [Webhooks](Webhooks)

@@ -9,6 +9,7 @@
 | If you want to… | Read |
 |---|---|
 | Plug in a sensor and see data in 5 minutes | [Getting Started](Getting-Started) |
+| Wire a UART, I²C or 1-Wire sensor | [How to connect](#how-to-connect) |
 | Check whether your sensor is supported | [Supported Sensors](Supported-Sensors) |
 | Learn what every button does | [User Interface](User-Interface) |
 | Describe a new sensor in JSON | [Sensor Configuration Reference](Sensor-Configuration-Reference) |
@@ -19,6 +20,61 @@
 | Push readings to a server or dashboard | [Webhooks](Webhooks) |
 | Run your own copy | [Self-Hosting and Local Use](Self-Hosting-and-Local-Use) |
 | Fix a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
+
+## How to connect
+
+polluSensWeb talks to a serial (COM) port. Depending on the sensor's interface, it is connected in one of three ways.
+
+### UART sensors (most PM and CO₂ sensors)
+
+Use a USB-UART adapter (CP2102, CH340, FT232…). TX and RX **cross**:
+
+```
+ USB-UART adapter              Sensor
+   TX ──────────────────────── RX
+   RX ──────────────────────── TX
+  VCC ──────────────────────── VCC   (5 V or 3.3 V, check the datasheet)
+  GND ──────────────────────── GND
+```
+
+Many PM sensors need a 5 V supply but use 3.3 V logic on TX/RX, so match the adapter's logic level to the sensor.
+
+### I²C sensors (Sensirion SEN63C, SEN66, SCD41…)
+
+I²C sensors cannot be connected to a USB-UART adapter directly. They need a USB-to-I²C bridge that shows up as a serial port; the configs in `sensors.json` target the [KEL USB-I2C module](https://www.tindie.com/products/kel/usb-i2c-module/). Lines do **not** cross:
+
+```
+ USB-I²C bridge                Sensor
+  SDA ──────────────────────── SDA
+  SCL ──────────────────────── SCL
+  VCC ──────────────────────── VDD   (check the datasheet, often 3.3 V)
+  GND ──────────────────────── GND
+```
+
+SDA and SCL need pull-up resistors (typically 2.2–10 kΩ to the logic supply). Most bridge modules and sensor breakout boards already have them; add them only if neither side does. Keep I²C wires short, ideally under about 30 cm.
+
+### 1-Wire sensors (DS18B20)
+
+A 1-Wire device is driven by a USB-UART adapter with TX and RX joined into one data line. TX goes through a diode, so it can only pull the line low:
+
+```
+ USB-UART adapter                         DS18B20
+                         VCC
+                          │
+                         ┌┴┐
+                         │ │ R pull-up (e.g. 4.7 kΩ)
+                         └┬┘
+                          │
+   TX ───────|◄───────────┤
+            D1            │
+   RX ────────────────────┴────────────── DQ
+  VCC ─────────────────────────────────── VDD   (3.0–5.5 V)
+  GND ─────────────────────────────────── GND
+```
+
+D1 is a small-signal (preferably Schottky) diode with its **cathode on TX**. How the UART generates 1-Wire time slots is explained in [1-Wire over UART](Multi-Command-Sensors#1-wire-over-uart-per-command-baud-rate).
+
+More wiring details: [Getting Started](Getting-Started#2-wire-the-sensor) · Sensirion SEN55 over UART: [SEN5x UART Protocol](SEN5x-UART-Protocol#wiring-physical-layer)
 
 ## Key features
 
